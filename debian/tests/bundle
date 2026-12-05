@@ -19,3 +19,10 @@ while read -r package binary _source _language; do
     esac
     timeout 10s "/usr/bin/$binary" "$option" > /dev/null
 done < debian/schedulers.list
+
+for manifest in scheds/experimental/scx_reevdf/plugins/*/Cargo.toml; do
+    plugin=$(basename "$(dirname "$manifest")")
+    object="/usr/lib/scx/reevdf/scx_reevdf_${plugin}.bpf.o"
+    test -s "$object"
+    dpkg-query -L scx-reevdf | grep -Fx "$object"
+done

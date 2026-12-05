@@ -8,8 +8,8 @@ case "$operation" in
     *) echo "Usage: $0 build|test" >&2; exit 2 ;;
 esac
 
-CARGO_PROFILE=release
-profile_directory=release
+CARGO_PROFILE=release-dist
+profile_directory=release-dist
 case " ${DEB_BUILD_OPTIONS:-} " in
     *" noopt "*)
         CARGO_PROFILE=dev
@@ -23,7 +23,7 @@ case " ${DEB_BUILD_OPTIONS:-} ${DEB_BUILD_PROFILES:-} " in
 esac
 
 cargo=/usr/share/dh-rust/bin/cargo
-while read -r package scheduler _source _language; do
+while read -r package scheduler source _language; do
     case "$package" in '#'*|'') continue ;; esac
 
     # Package-specific dep-info keeps the Rust source relations scoped to
@@ -33,6 +33,14 @@ while read -r package scheduler _source _language; do
         "$cargo" build --offline --locked --package "$scheduler" --bin "$scheduler"
         output="$CARGO_TARGET_DIR/$DEB_HOST_RUST_TYPE/$profile_directory"
         install -D -m 0755 "$output/$scheduler" "debian/scheduler-bin/$scheduler"
+        if [ "$scheduler" = scx_reevdf ]; then
+            for manifest in "$source"/plugins/*/Cargo.toml; do
+                plugin=$(basename "$(dirname "$manifest")")
+                object="scx_reevdf_${plugin}.bpf.o"
+                test -s "$output/$object"
+                install -D -m 0644 "$output/$object" "debian/scheduler-bin/plugins/$object"
+            done
+        fi
         rm -f "debian/$package.substvars"
         /usr/share/dh-rust/bin/dh-rust-built-using "$output" "$package"
         # dh_prep clears the package substvars before the install phase.

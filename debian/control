@@ -11,7 +11,6 @@ Build-Depends:
  libbpf-dev (>= 1:1.7.0),
  libclang-22-dev,
  libelf-dev,
- librust-affinity-0.1-dev,
  librust-anyhow-1-dev,
  librust-bindgen-dev (>= 0.69),
  librust-bitvec-1+serde-dev,
@@ -48,6 +47,8 @@ Build-Depends:
  librust-num-0.4-dev,
  librust-nvml-wrapper-0.12-dev,
  librust-nvml-wrapper-sys-0.9-dev,
+ librust-object-0.40+elf-dev,
+ librust-object-0.40+read-dev,
  librust-once-cell-1-dev,
  librust-ordered-float-5-dev,
  librust-paste-1-dev,
@@ -90,17 +91,6 @@ Rules-Requires-Root: no
 Homepage: https://github.com/sched-ext/scx
 Vcs-Git: https://github.com/zeroday0619/scx.git -b packaging/debian
 Vcs-Browser: https://github.com/zeroday0619/scx/tree/packaging/debian
-
-Package: scx-beerland
-Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Built-Using: ${cargo:Built-Using}
-Static-Built-Using: ${cargo:Static-Built-Using}
-Description: locality-oriented sched_ext scheduler
- Beerland prioritizes CPU locality and scales queue placement and load
- balancing across cache domains.
- .
- This package provides the scx_beerland command.
 
 Package: scx-bpfland
 Architecture: amd64
@@ -156,17 +146,6 @@ Description: earliest eligible virtual deadline sched_ext scheduler
  .
  This package provides the scx_eevdf command.
 
-Package: scx-flash
-Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Built-Using: ${cargo:Built-Using}
-Static-Built-Using: ${cargo:Static-Built-Using}
-Description: multimedia-oriented sched_ext scheduler
- Flash targets latency-sensitive multimedia workloads such as real-time
- audio processing.
- .
- This package provides the scx_flash command.
-
 Package: scx-flow
 Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}
@@ -177,17 +156,6 @@ Description: experimental topology-aware sched_ext scheduler
  ordering.
  .
  This package provides the scx_flow command.
-
-Package: scx-forge
-Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Built-Using: ${cargo:Built-Using}
-Static-Built-Using: ${cargo:Static-Built-Using}
-Description: experimental sched_ext scheduler template
- Forge provides a runnable scheduler with tunable policy parameters for use
- as a template for scheduler generation.
- .
- This package provides the scx_forge command.
 
 Package: scx-lavd
 Architecture: amd64
@@ -341,31 +309,17 @@ Description: experimental Rust BPF virtual-time sched_ext scheduler
  .
  This package provides the scx_rvtime command.
 
-Package: scx-tickless
-Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Built-Using: ${cargo:Built-Using}
-Static-Built-Using: ${cargo:Static-Built-Using}
-Description: experimental tickless sched_ext scheduler
- Tickless targets server workloads that benefit from reduced scheduler tick
- activity and CPU isolation.
- .
- This package provides the scx_tickless command.
-
 Package: scx-full
 Section: metapackages
 Architecture: amd64
 Depends:
  ${misc:Depends},
- scx-beerland (>= ${source:Version}),
  scx-bpfland (>= ${source:Version}),
  scx-cake (>= ${source:Version}),
  scx-chaos (>= ${source:Version}),
  scx-cosmos (>= ${source:Version}),
  scx-eevdf (>= ${source:Version}),
- scx-flash (>= ${source:Version}),
  scx-flow (>= ${source:Version}),
- scx-forge (>= ${source:Version}),
  scx-lavd (>= ${source:Version}),
  scx-layered (>= ${source:Version}),
  scx-mavd (>= ${source:Version}),
@@ -379,8 +333,7 @@ Depends:
  scx-reevdf (>= ${source:Version}),
  scx-rlocal (>= ${source:Version}),
  scx-rusty (>= ${source:Version}),
- scx-rvtime (>= ${source:Version}),
- scx-tickless (>= ${source:Version})
+ scx-rvtime (>= ${source:Version})
 Description: full set of sched_ext schedulers from scx
  This metapackage installs all schedulers built by the scx source package
  for this architecture. Each package provides a command that an

@@ -1,13 +1,10 @@
 # Debian package       Cargo binary      Upstream source path                       BPF
-scx-beerland           scx_beerland      scheds/rust/scx_beerland                   c
 scx-bpfland            scx_bpfland       scheds/rust/scx_bpfland                    c
 scx-cake               scx_cake          scheds/rust/scx_cake                       c
 scx-chaos              scx_chaos         scheds/rust/scx_chaos                      c
 scx-cosmos             scx_cosmos        scheds/rust/scx_cosmos                     c
 scx-eevdf              scx_eevdf         scheds/rust/scx_eevdf                      c
-scx-flash              scx_flash         scheds/rust/scx_flash                      c
 scx-flow               scx_flow          scheds/experimental/scx_flow               c
-scx-forge              scx_forge         scheds/rust/scx_forge                      c
 scx-lavd               scx_lavd          scheds/rust/scx_lavd                       c
 scx-layered            scx_layered       scheds/rust/scx_layered                    c
 scx-mavd               scx_mavd          scheds/experimental/scx_mavd               c
@@ -22,4 +19,3 @@ scx-reevdf             scx_reevdf         scheds/experimental/scx_reevdf        
 scx-rlocal             scx_rlocal        scheds/experimental/scx_rlocal             rust
 scx-rusty              scx_rusty         scheds/rust/scx_rusty                      c
 scx-rvtime             scx_rvtime        scheds/experimental/scx_rvtime             rust
-scx-tickless           scx_tickless       scheds/experimental/scx_tickless           c

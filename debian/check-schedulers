@@ -58,6 +58,8 @@ def check():
             "install": f"usr/bin/{binary} usr/bin",
             "manpages": f"debian/man/{binary}.8",
         }
+        if package == "scx-reevdf":
+            package_files["install"] += "\ndebian/scheduler-bin/plugins/*.bpf.o usr/lib/scx/reevdf"
         for extension, value in package_files.items():
             file = packaging / f"{package}.{extension}"
             if file.read_text().strip() != value:

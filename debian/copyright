@@ -22,7 +22,6 @@ License: GPL-2
 
 Files: scheds/include/bpf_arena_common.bpf.h
        scheds/include/lib/alloc/bpf_arena_common.h
-       scheds/include/lib/pagefrag_alloc.h
        scheds/include/scx/bpf_arena_common.h
        rust/scx_arena/scx_arena/bpf/include/scx/bpf_arena_common.h
 Copyright: 2024-2025 Meta Platforms, Inc. and affiliates
