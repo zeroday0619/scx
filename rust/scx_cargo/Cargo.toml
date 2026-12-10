@@ -22,9 +22,9 @@ libbpf-rs = "=0.27.2"
 bindgen = ">=0.69"
 
 [build-dependencies]
-ruzstd = "0.8"
+ruzstd = "0.9"
 tar = "0.4"
-walkdir = "2"
+walkdir = "3"
 tempfile = "3"
 
 [dev-dependencies]
