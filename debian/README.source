@@ -2,13 +2,13 @@ Source snapshot
 ===============
 
 This Debian revision uses upstream commit
-4df025e63d5005306ac78443f9ed2230d1d4e502, based on the 1.1.5 series.
+e27fe7ecccd881d02a5bb58c5a8512cb764eda1f, based on the 1.1.5 series.
 Create the original tarball from that full commit before building a source
 package from the checkout.
 
-    version=1.1.5+git20261205.4df025e63d50
+    version=1.1.5+git20261211.e27fe7ecccd8
     git archive --format=tar --prefix="scx-$version/" \
-        4df025e63d5005306ac78443f9ed2230d1d4e502 \
+        e27fe7ecccd881d02a5bb58c5a8512cb764eda1f \
         | xz -T1 > "../scx_$version.orig.tar.xz"
     dpkg-buildpackage -S -us -uc -d
 
@@ -33,7 +33,7 @@ support the LLVM version used by Debian's rustc. The build fails if the
 Rust BPF tooling is incomplete.
 
 The scx scheduler manifests require libbpf-cargo and libbpf-rs 0.27.2,
-libbpf-sys 1.7.1, nix 0.31 and nvml-wrapper 0.12. Debian's system libbpf
+libbpf-sys 1.7.1, nix 0.32 and nvml-wrapper 0.13. Debian's system libbpf
 1.7.0 corresponds to libbpf-sys 1.7.1+v1.7.0. New crate packages and
 bpf-linker are tracked separately. Check recursive dependencies and
 crate features when making the packages available to sbuild.

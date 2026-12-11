@@ -1,7 +1,7 @@
-scx (1.1.5+git20261205.4df025e63d50-1) UNRELEASED; urgency=medium
+scx (1.1.5+git20261211.e27fe7ecccd8-1) UNRELEASED; urgency=medium
 
   * Initial packaging. (Closes: #1126281)
   * Build independent packages for all sched_ext schedulers in the snapshot
     and provide scx-full to install them together.
 
- -- Euiseo Cha <escha@zeroday0619.dev>  Sat, 05 Dec 2026 12:00:00 +0900
+ -- Euiseo Cha <escha@zeroday0619.dev>  Fri, 11 Dec 2026 23:25:58 +0900
