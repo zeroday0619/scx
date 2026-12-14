@@ -2,13 +2,14 @@ Source snapshot
 ===============
 
 This Debian revision uses upstream commit
-e27fe7ecccd881d02a5bb58c5a8512cb764eda1f, based on the 1.1.5 series.
+9bf450e7af7a24994a9fcf966c92522263c64f6a, based on the 1.1.5 series.
+The snapshot date is the upstream commit date in Asia/Seoul.
 Create the original tarball from that full commit before building a source
 package from the checkout.
 
-    version=1.1.5+git20261211.e27fe7ecccd8
+    version=1.1.5+git20261212.9bf450e7af7a
     git archive --format=tar --prefix="scx-$version/" \
-        e27fe7ecccd881d02a5bb58c5a8512cb764eda1f \
+        9bf450e7af7a24994a9fcf966c92522263c64f6a \
         | xz -T1 > "../scx_$version.orig.tar.xz"
     dpkg-buildpackage -S -us -uc -d
 
