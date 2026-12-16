@@ -84,7 +84,7 @@ Build-Depends:
  pkgconf,
  python3,
  rust-src,
- rustc (>= 1.91),
+ rustc (>= 1.95),
  zlib1g-dev
 Standards-Version: 4.7.4
 Rules-Requires-Root: no
